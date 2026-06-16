@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📄 AI Resume Analyzer</h1>
+    <p>Upload resume and get AI feedback instantly</p>
+
+    <!-- ✅ FORM for Flask backend -->
+    <form action="/analyze" method="POST" enctype="multipart/form-data" class="form-box">
+
+    <label>Upload Resume</label>
+
+<div class="file-upload">
+    <input type="file" id="resume_file" name="resume_file" required>
+    <label for="resume_file" class="custom-file-upload">
+        📄 Choose Resume
+    </label>
+    <span id="file-name">No file selected</span>
+</div>
+<script>
+document.getElementById("resume_file").addEventListener("change", function() {
+    const fileName = this.files[0]
+        ? this.files[0].name
+        : "No file selected";
+
+    document.getElementById("file-name").textContent = fileName;
+});
+</script>
+    <label>Job Description</label>
+    <textarea name="job_desc" required></textarea>
+
+    <button type="submit" id="analyze-btn">
+        Analyze
+    </button>
+
+
+</form>
+
+    <!-- RESULT SECTION (Flask will fill this later) -->
+    <div class="result-box">
+
+
+        <h3>Feedback</h3>
+        <div class="ai-result">
+    <pre>{{ result }}</pre>
+</div>
+
+    </div>
+
+</div>
+
+<script>
+document.querySelector(".form-box").addEventListener("submit", function() {
+    const btn = document.getElementById("analyze-btn");
+    btn.textContent = "Analyzing...";
+});
+</script>
+
+
+
+
+</body>
+</html>
